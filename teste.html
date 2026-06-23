@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Letra R Centralizada</title>
+    <title>Letra R - Fontes Dinâmicas</title>
     <style>
-        /* Remove as margens padrão e faz o fundo ocupar a tela inteira */
         body, html {
             margin: 0;
             padding: 0;
@@ -14,22 +13,48 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #f4f6f9; /* Cor de fundo suave */
-            font-family: 'Arial', sans-serif;
+            background-color: #f4f6f9;
         }
 
-        /* Estilização para destacar a letra R */
         .letra-r {
-            font-size: 15rem; /* Tamanho bem grande */
+            font-size: 18rem; /* Um pouco maior para destacar bem os detalhes de cada fonte */
             font-weight: bold;
-            color: #1e3a8a; /* Um tom de azul escuro marcante */
-            text-shadow: 4px 4px 10px rgba(0, 0, 0, 0.15); /* Sombra para dar profundidade */
+            color: #1e3a8a;
+            text-shadow: 4px 4px 10px rgba(0, 0, 0, 0.15);
+            /* Define a fonte inicial padrão */
+            font-family: 'Arial', sans-serif; 
+            /* Transição suave de 0.5 segundos para a troca de fonte não ser tão brusca */
+            transition: font-family 0.5s ease;
         }
     </style>
 </head>
 <body>
 
-    <div class="letra-r">R</div>
+    <div class="letra-r" id="letraR">R</div>
+
+    <script>
+        // 1. Lista de famílias de fontes (Web Safe Fonts para funcionar em qualquer navegador)
+        const fontes = [
+            "'Arial', sans-serif",         // Moderna / Limpa
+            "'Georgia', serif",           // Clássica com serifa
+            "'Courier New', monospace",   // Estilo máquina de escrever
+            "'Impact', sans-serif",       // Grossa e chamativa
+            "'Comic Sans MS', cursive",   // Descontraída
+            "'Times New Roman', serif"    // Tradicional / Elegante
+        ];
+        
+        let indiceAtual = 0;
+        const elementoR = document.getElementById('letraR');
+
+        // 2. Função que troca a fonte
+        function mudarFonte() {
+            indiceAtual = (indiceAtual + 1) % fontes.length;
+            elementoR.style.fontFamily = fontes[indiceAtual];
+        }
+
+        // 3. Executa a função a cada 5000 milissegundos (5 segundos)
+        setInterval(mudarFonte, 5000);
+    </script>
 
 </body>
 </html>
